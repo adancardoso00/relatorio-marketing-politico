@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>Relatório Matinal — Marketing Político · 5 Mar 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, 'Inter', 'Helvetica Neue', sans-serif;
+    background: #F2F2F7;
+    color: #1C1C1E;
+    width: 390px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .pagina { width: 390px; padding: 44px 20px 44px; }
+
+  /* ── CABEÇALHO ── */
+  .cabecalho {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .data-topo {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8E8E93;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 10px;
+  }
+
+  .titulo-principal {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1C1C1E;
+    line-height: 1.15;
+    letter-spacing: -0.6px;
+    margin-bottom: 6px;
+  }
+
+  .subtitulo {
+    font-size: 14px;
+    color: #8E8E93;
+    font-weight: 400;
+  }
+
+  .subtitulo strong { color: #1C1C1E; font-weight: 600; }
+
+  .barra-gradiente {
+    width: 48px;
+    height: 4px;
+    background: linear-gradient(90deg, #007AFF, #5856D6);
+    border-radius: 2px;
+    margin: 18px auto 0;
+  }
+
+  /* ── DESTAQUE ── */
+  .destaque {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    border-left: 4px solid #FF9F0A;
+  }
+
+  .destaque-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FF9F0A;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+  }
+
+  .destaque-titulo {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1C1C1E;
+    line-height: 1.3;
+    margin-bottom: 7px;
+  }
+
+  .destaque-texto {
+    font-size: 13.5px;
+    color: #636366;
+    line-height: 1.55;
+  }
+
+  .destaque-texto strong { color: #1C1C1E; font-weight: 600; }
+
+  /* ── LINK SAIBA MAIS ── */
+  .link-mais {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #007AFF;
+    text-decoration: none;
+    margin-top: 11px;
+  }
+  .link-mais::after { content: ' ›'; font-size: 15px; }
+
+  /* ── SEÇÃO ── */
+  .secao { margin-bottom: 28px; }
+
+  .secao-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .secao-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .secao-titulo {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1C1C1E;
+    letter-spacing: -0.3px;
+  }
+
+  .secao-sub {
+    font-size: 12.5px;
+    color: #8E8E93;
+    margin-top: 1px;
+    margin-left: 20px;
+    margin-bottom: 0;
+  }
+
+  /* ── CARTÕES DE NOTÍCIA ── */
+  .lista-noticias { display: flex; flex-direction: column; gap: 10px; }
+
+  .cartao {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .cartao-topo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 9px;
+  }
+
+  .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .emblema {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .emb-urgente  { background: #FFF0F0; color: #FF3B30; }
+  .emb-novo     { background: #E8F4FD; color: #007AFF; }
+  .emb-regulacao{ background: #F0EEFF; color: #5856D6; }
+  .emb-pesquisa { background: #FFF8EC; color: #FF9F0A; }
+  .emb-mundo    { background: #E8FAF0; color: #34C759; }
+  .emb-bastidores{ background: #FFF0F8; color: #FF2D55; }
+
+  .cartao-titulo {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1C1C1E;
+    line-height: 1.3;
+    margin-bottom: 5px;
+    letter-spacing: -0.1px;
+  }
+
+  .cartao-texto {
+    font-size: 13.5px;
+    color: #636366;
+    line-height: 1.55;
+  }
+
+  /* ── TENDÊNCIAS ── */
+  .lista-tend { display: flex; flex-direction: column; gap: 10px; }
+
+  .item-tend {
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .tend-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+  }
+
+  .tend-esq { display: flex; align-items: center; gap: 10px; }
+
+  .tend-rank {
+    font-size: 19px;
+    font-weight: 800;
+    width: 26px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .tend-nome {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1C1C1E;
+    letter-spacing: -0.1px;
+  }
+
+  .tend-rotulo {
+    padding: 3px 9px;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .barra-bg {
+    height: 5px;
+    background: #F2F2F7;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .barra-fill { height: 100%; border-radius: 3px; }
+
+  .tend-desc {
+    font-size: 12.5px;
+    color: #8E8E93;
+    line-height: 1.45;
+  }
+
+  /* ── DICAS ── */
+  .grade-dicas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .dica {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+
+  .dica-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 9px;
+  }
+
+  .dica-titulo {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1C1C1E;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+
+  .dica-texto {
+    font-size: 12px;
+    color: #8E8E93;
+    line-height: 1.5;
+    margin-bottom: 9px;
+  }
+
+  .link-dica {
+    font-size: 12px;
+    font-weight: 600;
+    color: #007AFF;
+    text-decoration: none;
+  }
+  .link-dica::after { content: ' ›'; }
+
+  /* ── OPORTUNIDADES ── */
+  .lista-oport { display: flex; flex-direction: column; gap: 10px; }
+
+  .oport {
+    background: #fff;
+    border-radius: 14px;
+    padding: 15px 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .oport-icone {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .oport-titulo {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1C1C1E;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .oport-texto {
+    font-size: 13px;
+    color: #636366;
+    line-height: 1.5;
+  }
+
+  /* ── RODAPÉ ── */
+  .rodape {
+    text-align: center;
+    padding-top: 22px;
+    margin-top: 4px;
+  }
+
+  .rodape-linha {
+    width: 36px;
+    height: 4px;
+    background: #E5E5EA;
+    border-radius: 2px;
+    margin: 0 auto 14px;
+  }
+
+  .rodape-texto { font-size: 12px; color: #AEAEB2; line-height: 1.6; }
+  .rodape-fontes { font-size: 10.5px; color: #C7C7CC; margin-top: 4px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <!-- CABEÇALHO -->
+  <div class="cabecalho">
+    <div class="data-topo">Quinta-feira, 5 de março de 2026</div>
+    <div class="titulo-principal">Relatório Matinal<br>Marketing Político</div>
+    <div class="subtitulo">Para <strong>Adan</strong> · Brasil &amp; Mundo · Edição nº 2</div>
+    <div class="barra-gradiente"></div>
+  </div>
+
+  <!-- DESTAQUE DO DIA -->
+  <div class="destaque">
+    <div class="destaque-label">Destaque do dia</div>
+    <div class="destaque-titulo">TSE Publica Texto Final das Regras de 2026 — Tudo Muda</div>
+    <div class="destaque-texto">
+      Proibido pagar ou premiar pessoas para publicar conteúdo eleitoral nas redes.
+      <strong>Fim dos "campeonatos de cortes"</strong> estilo Pablo Marçal (2024).
+      Inversão do ônus da prova em casos de IA: quem produz conteúdo falso precisa provar que não fraudou.
+    </div>
+    <a class="link-mais" href="https://g1.globo.com/politica/eleicoes/2026/noticia/2026/03/04/tse-divulga-texto-final-das-regras-de-2026.ghtml" target="_blank">Saiba mais</a>
+  </div>
+
+  <!-- NOTÍCIAS DO DIA -->
+  <div class="secao">
+    <div class="secao-header">
+      <div class="secao-dot" style="background:#FF3B30;"></div>
+      <div>
+        <div class="secao-titulo">Notícias do Dia</div>
+      </div>
+    </div>
+    <div class="secao-sub" style="margin-bottom:14px;">O que aconteceu nas últimas horas</div>
+
+    <div class="lista-noticias">
+
+      <div class="cartao">
+        <div class="cartao-topo">
+          <span class="num" style="background:#FF3B30;">1</span>
+          <span class="emblema emb-urgente">Urgente</span>
+        </div>
+        <div class="cartao-titulo">Proibido Pagar por Propaganda nas Redes</div>
+        <div class="cartao-texto">TSE veda pagamento, premiação ou ranqueamento para quem publica conteúdo eleitoral. Estratégia de Marçal em 2024 agora é crime eleitoral.</div>
+        <a class="link-mais" href="https://g1.globo.com/politica/eleicoes/2026/noticia/2026/03/04/tse-divulga-texto-final-das-regras-de-2026.ghtml" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="cartao">
+        <div class="cartao-topo">
+          <span class="num" style="background:#5856D6;">2</span>
+          <span class="emblema emb-regulacao">Regulação</span>
+        </div>
+        <div class="cartao-titulo">Inversão do Ônus da Prova em IA</div>
+        <div class="cartao-texto">Quem for acusado de usar IA para criar conteúdo falso terá que provar tecnicamente que não fraudou. Mudança divide especialistas.</div>
+        <a class="link-mais" href="https://www.jota.info/eleicoes/eleicoes-2026/tse-aumenta-responsabilidade-de-candidatos-e-provedores-sobre-uso-de-ia-nas-eleicoes" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="cartao">
+        <div class="cartao-topo">
+          <span class="num" style="background:#FF2D55;">3</span>
+          <span class="emblema emb-bastidores">Bastidores</span>
+        </div>
+        <div class="cartao-titulo">João Santana Assume Campanha de ACM Neto na Bahia</div>
+        <div class="cartao-texto">Ex-marqueteiro de Lula e Dilma fecha com o principal adversário do PT no estado. Guinada estratégica que sinaliza disputa acirrada pelo governo baiano.</div>
+        <a class="link-mais" href="https://g1.globo.com/politica/blog/andreia-sadi/post/2026/03/03/ex-marqueteiro-do-pt-joao-santana-acm-neto-bahia-eleicoes-2026.ghtml" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="cartao">
+        <div class="cartao-topo">
+          <span class="num" style="background:#FF9F0A;">4</span>
+          <span class="emblema emb-pesquisa">Pesquisa</span>
+        </div>
+        <div class="cartao-titulo">Rejeição Vira a Bússola de 2026: 55% × 54%</div>
+        <div class="cartao-texto">Flávio Bolsonaro tem 55% de rejeição; Lula, 54%. Quem vencer será o menos rejeitado, não o mais amado. Moderação vira ativo eleitoral.</div>
+        <a class="link-mais" href="https://www.estadao.com.br/opiniao/espaco-aberto/a-rejeicao-como-bussola-da-eleicao-de-2026/" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="cartao">
+        <div class="cartao-topo">
+          <span class="num" style="background:#34C759;">5</span>
+          <span class="emblema emb-mundo">Mundo</span>
+        </div>
+        <div class="cartao-titulo">IA Inunda as Eleições de Meio de Mandato nos EUA
+
+        <div class="cartao-texto">Super PACs financiados pela indústria de IA já investem nas primárias do Texas. Gastos previstos: US$ 10,8 bilhões no ciclo 2026 — recorde histórico.</div>
+        <a class="link-mais" href="https://www.nbcnews.com/politics/2026-election/ads-ai-industry-are-flooding-2026-election-artificial-intelligence-rcna260782" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="cartao">
+        <div class="cartao-topo">
+          <span class="num" style="background:#007AFF;">6</span>
+          <span class="emblema emb-novo">Novo</span>
+        </div>
+        <div class="cartao-titulo">Campanhas Voltam às Ruas com Estratégia Híbrida</div>
+        <div class="cartao-texto">Panfletagem e santinhos voltam ao centro do planejamento. Integração offline + digital domina 2026 com 150 milhões de eleitores em disputa.</div>
+        <a class="link-mais" href="https://jornaldobras.com.br/noticia/109693/a-volta-das-ruas-nas-eleicoes-de-2026-quando-o-papel-ganha-forca-e-campanhas-descobrem-o-poder-silencioso-da-panfletagem" target="_blank">Saiba mais</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TENDÊNCIAS 2026 -->
+  <div class="secao">
+    <div class="secao-header">
+      <div class="secao-dot" style="background:#007AFF;"></div>
+      <div>
+        <div class="secao-titulo">Tendências 2026</div>
+      </div>
+    </div>
+    <div class="secao-sub" style="margin-bottom:14px;">O que está moldando o marketing político agora</div>
+
+    <div class="lista-tend">
+
+      <div class="item-tend">
+        <div class="tend-topo">
+          <div class="tend-esq">
+            <div class="tend-rank" style="color:#007AFF;">1</div>
+            <div class="tend-nome">Campanha Baseada em Dados</div>
+          </div>
+          <div class="tend-rotulo" style="background:#E8F4FD; color:#007AFF;">Dominante</div>
+        </div>
+        <div class="barra-bg"><div class="barra-fill" style="width:95%; background:linear-gradient(90deg,#007AFF,#5AC8FA);"></div></div>
+        <div class="tend-desc">Análise de sentimentos em tempo real e microsegmentação geográfica permitem mensagens cirúrgicas por bairro</div>
+        <a class="link-mais" href="https://nossomeio.com.br/a-profissionalizacao-da-influencia-o-marketing-politico-alem-do-digital/" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="item-tend">
+        <div class="tend-topo">
+          <div class="tend-esq">
+            <div class="tend-rank" style="color:#34C759;">2</div>
+            <div class="tend-nome">Estratégia Híbrida (Rua + Digital)</div>
+          </div>
+          <div class="tend-rotulo" style="background:#E8FAF0; color:#34C759;">Em Alta</div>
+        </div>
+        <div class="barra-bg"><div class="barra-fill" style="width:85%; background:linear-gradient(90deg,#34C759,#30D158);"></div></div>
+        <div class="tend-desc">Presença física + redes sociais = alcance máximo. Panfletagem direciona eleitor para conteúdo digital</div>
+        <a class="link-mais" href="https://jornaldobras.com.br/noticia/109693/a-volta-das-ruas-nas-eleicoes-de-2026-quando-o-papel-ganha-forca-e-campanhas-descobrem-o-poder-silencioso-da-panfletagem" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="item-tend">
+        <div class="tend-topo">
+          <div class="tend-esq">
+            <div class="tend-rank" style="color:#5856D6;">3</div>
+            <div class="tend-nome">Gestão de Reputação em Tempo Real</div>
+          </div>
+          <div class="tend-rotulo" style="background:#F0EEFF; color:#5856D6;">Crítico</div>
+        </div>
+        <div class="barra-bg"><div class="barra-fill" style="width:80%; background:linear-gradient(90deg,#5856D6,#BF5AF2);"></div></div>
+        <div class="tend-desc">IA pode criar crises em minutos. Assessoria ágil e comunidades digitais de apoio são a nova defesa</div>
+        <a class="link-mais" href="https://nossomeio.com.br/a-profissionalizacao-da-influencia-o-marketing-politico-alem-do-digital/" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="item-tend">
+        <div class="tend-topo">
+          <div class="tend-esq">
+            <div class="tend-rank" style="color:#FF9F0A;">4</div>
+            <div class="tend-nome">Comunicação de Moderação</div>
+          </div>
+          <div class="tend-rotulo" style="background:#FFF8EC; color:#FF9F0A;">Novo</div>
+        </div>
+        <div class="barra-bg"><div class="barra-fill" style="width:75%; background:linear-gradient(90deg,#FF9F0A,#FFCC00);"></div></div>
+        <div class="tend-desc">Campanha agressiva amplia rejeição de quem ataca. Menos estridência, mais temperança é a nova fórmula</div>
+        <a class="link-mais" href="https://www.estadao.com.br/opiniao/espaco-aberto/a-rejeicao-como-bussola-da-eleicao-de-2026/" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="item-tend">
+        <div class="tend-topo">
+          <div class="tend-esq">
+            <div class="tend-rank" style="color:#FF2D55;">5</div>
+            <div class="tend-nome">Influenciadores com Compliance</div>
+          </div>
+          <div class="tend-rotulo" style="background:#FFE8EE; color:#FF2D55;">Atenção</div>
+        </div>
+        <div class="barra-bg"><div class="barra-fill" style="width:65%; background:linear-gradient(90deg,#FF2D55,#FF6482);"></div></div>
+        <div class="tend-desc">Pagar criadores para postar é crime. Parcerias precisam ser orgânicas ou declaradas com transparência total</div>
+        <a class="link-mais" href="https://g1.globo.com/politica/eleicoes/2026/noticia/2026/03/04/tse-divulga-texto-final-das-regras-de-2026.ghtml" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="item-tend">
+        <div class="tend-topo">
+          <div class="tend-esq">
+            <div class="tend-rank" style="color:#32ADE6;">6</div>
+            <div class="tend-nome">Narrativa Específica por Segmento</div>
+          </div>
+          <div class="tend-rotulo" style="background:#E8F8FD; color:#32ADE6;">Crescendo</div>
+        </div>
+        <div class="barra-bg"><div class="barra-fill" style="width:70%; background:linear-gradient(90deg,#32ADE6,#5AC8FA);"></div></div>
+        <div class="tend-desc">Promessas genéricas não funcionam mais. Mensagens cirúrgicas para dores específicas de cada grupo eleitoral</div>
+        <a class="link-mais" href="https://nossomeio.com.br/a-profissionalizacao-da-influencia-o-marketing-politico-alem-do-digital/" target="_blank">Saiba mais</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DICAS PRÁTICAS -->
+  <div class="secao">
+    <div class="secao-header">
+      <div class="secao-dot" style="background:#FF9F0A;"></div>
+      <div>
+        <div class="secao-titulo">Dicas Práticas</div>
+      </div>
+    </div>
+    <div class="secao-sub" style="margin-bottom:14px;">Ações para aplicar hoje mesmo</div>
+
+    <div class="grade-dicas">
+
+      <div class="dica">
+        <div class="dica-num" style="background:#FF3B30;">1</div>
+        <div class="dica-titulo">Revise Contratos com Criadores</div>
+        <div class="dica-texto">Pagar por post agora é crime. Revise todos os acordos com influenciadores imediatamente.</div>
+        <a class="link-dica" href="https://g1.globo.com/politica/eleicoes/2026/noticia/2026/03/04/tse-divulga-texto-final-das-regras-de-2026.ghtml" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="dica">
+        <div class="dica-num" style="background:#007AFF;">2</div>
+        <div class="dica-titulo">Mapeie os Indecisos da Região</div>
+        <div class="dica-texto">Use dados próprios para identificar os 20% que decidem a eleição no seu território.</div>
+        <a class="link-dica" href="https://nossomeio.com.br/a-profissionalizacao-da-influencia-o-marketing-politico-alem-do-digital/" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="dica">
+        <div class="dica-num" style="background:#34C759;">3</div>
+        <div class="dica-titulo">Etiquete Todo Conteúdo de IA</div>
+        <div class="dica-texto">Qualquer material criado ou editado por IA deve ter aviso explícito e visível. Sem exceção.</div>
+        <a class="link-dica" href="https://www.jota.info/eleicoes/eleicoes-2026/tse-aumenta-responsabilidade-de-candidatos-e-provedores-sobre-uso-de-ia-nas-eleicoes" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="dica">
+        <div class="dica-num" style="background:#FF9F0A;">4</div>
+        <div class="dica-titulo">Baixe a Temperatura do Tom</div>
+        <div class="dica-texto">Ataque aumenta sua própria rejeição. Aposte em moderação e proposta concreta.</div>
+        <a class="link-dica" href="https://www.estadao.com.br/opiniao/espaco-aberto/a-rejeicao-como-bussola-da-eleicao-de-2026/" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="dica">
+        <div class="dica-num" style="background:#5856D6;">5</div>
+        <div class="dica-titulo">Planeje Ação nas Ruas</div>
+        <div class="dica-texto">Panfletagem + QR Code para redes sociais = presença física que amplifica o digital.</div>
+        <a class="link-dica" href="https://jornaldobras.com.br/noticia/109693/a-volta-das-ruas-nas-eleicoes-de-2026-quando-o-papel-ganha-forca-e-campanhas-descobrem-o-poder-silencioso-da-panfletagem" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="dica">
+        <div class="dica-num" style="background:#FF2D55;">6</div>
+        <div class="dica-titulo">Monte Sala de Crise Digital</div>
+        <div class="dica-texto">IA cria crises em minutos. Tenha equipe e protocolo prontos para resposta em menos de 1h.</div>
+        <a class="link-dica" href="https://nossomeio.com.br/a-profissionalizacao-da-influencia-o-marketing-politico-alem-do-digital/" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="dica">
+        <div class="dica-num" style="background:#32ADE6;">7</div>
+        <div class="dica-titulo">Segmente a Mensagem</div>
+        <div class="dica-texto">Crie versões da proposta para cada grupo: jovens, mulheres, periferia, interior. Sem genérico.</div>
+        <a class="link-dica" href="https://nossomeio.com.br/a-profissionalizacao-da-influencia-o-marketing-politico-alem-do-digital/" target="_blank">Saiba mais</a>
+      </div>
+
+      <div class="dica">
+        <div class="dica-num" style="background:#AF52DE;">8</div>
+        <div class="dica-titulo">Contrate Marqueteiro Agora</div>
+        <div class="dica-texto">João Santana, Paulo Vasconcelos e outros já estão fechando contratos. Não espere outubro.</div>
+        <a class="link-dica" href="https://g1.globo.com/politica/blog/andreia-sadi/post/2026/03/03/ex-marqueteiro-do-pt-joao-santana-acm-neto-bahia-eleicoes-2026.ghtml" target="_blank">Saiba mais</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- OPORTUNIDADES -->
+  <div class="secao">
+    <div class="secao-header">
+      <div class="secao-dot" style="background:#34C759;"></div>
+      <div>
+        <div class="secao-titulo">Oportunidades</div>
+      </div>
+    </div>
+    <div class="secao-sub" style="margin-bottom:14px;">Onde há espaço para crescer agora</div>
+
+    <div class="lista-oport">
+
+      <div class="oport">
+        <div class="oport-icone">&#127919;</div>
+        <div>
+          <div class="oport-titulo">Nicho dos Moderados Órfãos</div>
+          <div class="oport-texto">Com Lula e Flávio altamente rejeitados, há espaço enorme para candidatos que se posicionem como alternativa razoável ao centro.</div>
+        </div>
+      </div>
+
+      <div class="oport">
+        <div class="oport-icone">&#127897;&#65039;</div>
+        <div>
+          <div class="oport-titulo">Áudio e Podcasts Políticos</div>
+          <div class="oport-texto">Canal menos saturado e em crescimento. Ideal para alcançar eleitores em deslocamento, sem concorrência de vídeo.</div>
+        </div>
+      </div>
+
+      <div class="oport">
+        <div class="oport-icone">&#128241;</div>
+        <div>
+          <div class="oport-titulo">Consultoria de Compliance Eleitoral</div>
+          <div class="oport-texto">Novas regras do TSE criaram demanda urgente por especialistas que ajudem campanhas a se adequar sem perder eficiência.</div>
+        </div>
+      </div>
+
+      <div class="oport">
+        <div class="oport-icone">&#128200;</div>
+        <div>
+          <div class="oport-titulo">Dados de Rejeição como Produto</div>
+          <div class="oport-texto">Pesquisas focadas em rejeição (não só intenção de voto) são o novo ativo estratégico. Quem produz esses dados tem vantagem.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <div class="rodape">
+    <div class="rodape-linha"></div>
+    <div class="rodape-texto">Relatório otimizado para leitura rápida · Feito para Adan · Edição nº 2</div>
+    <div class="rodape-fontes">Fontes: G1, Estadão, JOTA, Nosso Meio, Jornal do Brás, NBC News, Valor Econômico · 5/3/2026</div>
+  </div>
+
+</div>
+</body>
+</html>
